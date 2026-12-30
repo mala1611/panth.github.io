@@ -180,6 +180,9 @@
       <button data-filter="school" class="filter-btn px-5 py-2 rounded-full font-medium text-sm bg-emerald-100 text-emerald-900 shadow-sm transition hover:scale-105 hover:shadow-md">
         School
       </button>
+      <button data-filter="spiritual" class="filter-btn px-5 py-2 rounded-full font-medium text-sm bg-orange-100 text-orange-900 shadow-sm transition hover:scale-105 hover:shadow-md">
+        Spiritual
+      </button>
     </div>
   </nav>
 
@@ -260,6 +263,7 @@
     //   starts with K        -> Karate
     //   starts with M        -> Music
     //   starts with S        -> School
+    //   starts with B        -> Spiritual
     // EDIT ME: add more prefixes/categories here if needed.
     // ===================================================================
     const CATEGORY_RULES = [
@@ -267,6 +271,7 @@
       { test: name => /^k/i.test(name),     key: 'karate',    label: 'Karate' },
       { test: name => /^m/i.test(name),     key: 'music',     label: 'Music' },
       { test: name => /^s/i.test(name),     key: 'school',    label: 'School' },
+      { test: name => /^b/i.test(name),     key: 'spiritual', label: 'Spiritual' },
     ];
 
     // Visual style per category
@@ -275,6 +280,7 @@
       karate:    { badge: 'bg-amber-100 text-amber-900',    ring: 'ring-amber-200' },
       music:     { badge: 'bg-violet-100 text-violet-900',  ring: 'ring-violet-200' },
       school:    { badge: 'bg-emerald-100 text-emerald-900', ring: 'ring-emerald-200' },
+      spiritual: { badge: 'bg-orange-100 text-orange-900', ring: 'ring-orange-200' },
       other:     { badge: 'bg-slate-100 text-slate-800',    ring: 'ring-slate-200' },
     };
 
@@ -285,6 +291,7 @@
       karate:    'Another step forward on the Karate journey.',
       music:     'A wonderful musical moment.',
       school:    'A special memory from school.',
+      spiritual: 'A meaningful moment on the spiritual journey.',
       other:     'A special achievement worth celebrating.',
     };
 
@@ -364,6 +371,7 @@
       'S2-Grade1.jpg',
       'S3-Grade2.jpg',
       'S4-Grade3.jpg',
+      'B1-SSV2.jpg'
     ];
 
     const IMAGE_EXT_RE = /\.(jpe?g|png|gif|webp)$/i;
@@ -490,6 +498,7 @@
             karate: 'bg-amber-100 text-amber-900 shadow-sm',
             music: 'bg-violet-100 text-violet-900 shadow-sm',
             school: 'bg-emerald-100 text-emerald-900 shadow-sm',
+            spiritual: 'bg-orange-100 text-orange-900 shadow-sm',
           };
           b.className = `filter-btn px-5 py-2 rounded-full font-medium text-sm transition hover:scale-105 ${resting[b.dataset.filter]}`;
         });
